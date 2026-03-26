@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Loop | 60 Years of East African Political Science</title>
+<meta name="description" content="How colonialism, ethnic patronage, rebellion, and atrocity repeat across Rwanda, Uganda, Ethiopia and Eritrea — an analysis of the structural loop that governs East African politics."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0e0d0b;
+  --paper:#f5f0e8;
+  --cream:#ede7d5;
+  --rust:#9b3a1e;
+  --rust-light:#c4532a;
+  --gold:#b8902a;
+  --muted:#6b6356;
+  --border:#d4c9b0;
+  --white:#fefdf9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Crimson Pro',Georgia,serif;
+  font-size:19px;
+  line-height:1.72;
+  font-weight:300;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,240,232,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  padding:0 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:500;letter-spacing:.06em;
+  color:var(--ink);text-decoration:none;
+}
+.nav-brand span{color:var(--rust)}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-link{
+  font-family:'Crimson Pro',serif;font-size:15px;
+  color:var(--muted);text-decoration:none;letter-spacing:.04em;
+  transition:color .2s;
+}
+.nav-link:hover{color:var(--ink)}
+.nav-subscribe{
+  background:var(--ink);color:var(--paper);
+  border:none;cursor:pointer;
+  font-family:'Crimson Pro',serif;font-size:14px;letter-spacing:.07em;
+  padding:7px 18px;border-radius:2px;
+  transition:background .2s;text-transform:uppercase;
+}
+.nav-subscribe:hover{background:var(--rust)}
+
+/* HERO */
+.hero{
+  max-width:900px;margin:0 auto;
+  padding:80px 5vw 60px;
+  border-bottom:1px solid var(--border);
+}
+.hero-eyebrow{
+  font-family:'Crimson Pro',serif;font-size:13px;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--rust);margin-bottom:22px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::after{content:'';flex:1;max-width:60px;height:1px;background:var(--rust)}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,7vw,80px);
+  font-weight:300;line-height:1.06;
+  letter-spacing:-.02em;margin-bottom:28px;
+}
+.hero h1 em{font-style:italic;color:var(--rust)}
+.hero-deck{
+  font-family:'Crimson Pro',serif;font-size:21px;font-weight:300;
+  color:var(--muted);line-height:1.55;
+  max-width:680px;margin-bottom:36px;
+}
+.hero-meta{
+  display:flex;align-items:center;gap:24px;
+  font-size:14px;color:var(--muted);letter-spacing:.04em;
+}
+.hero-meta-sep{width:4px;height:4px;border-radius:50%;background:var(--border)}
+.hero-region-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{
+  font-family:'Crimson Pro',serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border:1px solid var(--border);color:var(--muted);border-radius:2px;
+}
+
+/* LAYOUT */
+.article-wrap{
+  display:grid;
+  grid-template-columns:1fr min(680px,100%) 1fr;
+  gap:0;
+}
+.article-wrap > *{grid-column:2}
+.article-wide{grid-column:1/-1;padding:0 5vw}
+
+.article-body{
+  padding:0 5vw;
+  max-width:900px;margin:0 auto;
+}
+
+/* SECTIONS */
+.section{padding:56px 5vw;border-bottom:1px solid var(--border)}
+.section:last-child{border-bottom:none}
+
+/* DROPCAP */
+.dropcap::first-letter{
+  font-family:'Cormorant Garamond',serif;
+  font-size:5.2em;line-height:.78;
+  float:left;margin:0 8px -4px 0;
+  color:var(--rust);font-weight:500;
+}
+
+/* BODY COPY */
+.prose{max-width:680px;margin:0 auto}
+.prose p{margin-bottom:1.4em}
+.prose p:last-child{margin-bottom:0}
+
+/* PULL QUOTE */
+.pullquote{
+  border-left:3px solid var(--rust);
+  padding:20px 0 20px 28px;
+  margin:40px 0;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,3vw,28px);
+  font-weight:300;font-style:italic;
+  color:var(--ink);line-height:1.42;
+}
+.pullquote cite{
+  display:block;margin-top:12px;
+  font-family:'Crimson Pro',serif;
+  font-size:14px;font-style:normal;
+  letter-spacing:.06em;color:var(--muted);
+}
+
+/* SECTION HEADING */
+.sec-head{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,3.5vw,36px);
+  font-weight:400;letter-spacing:-.01em;
+  margin:48px 0 20px;color:var(--ink);
+}
+.sec-num{
+  font-family:'Crimson Pro',serif;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rust);margin-bottom:8px;
+}
+
+/* FOOTNOTE REFS */
+sup.ref{
+  font-family:'Crimson Pro',serif;
+  font-size:11px;color:var(--rust);
+  cursor:pointer;font-weight:500;
+  vertical-align:super;
+}
+sup.ref:hover{text-decoration:underline}
+
+/* LOOP DIAGRAM */
+.loop-container{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:32px 24px 24px;
+  margin:48px 0;
+}
+.loop-label{
+  font-family:'Crimson Pro',serif;
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:16px;
+  text-align:center;
+}
+
+/* LOOP SVG nodes */
+.ln{cursor:pointer}
+.ln:hover rect,.ln:hover circle{opacity:.82}
+.ln.active-node rect,.ln.active-node circle{stroke-width:2.5!important}
+.loop-detail{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.ld-stage{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);font-family:'Crimson Pro',serif;margin-bottom:4px}
+.ld-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.ld-concept{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;background:var(--cream);border:1px solid var(--border);border-radius:2px;color:var(--muted);margin-bottom:10px}
+.ld-desc{font-size:15px;line-height:1.62;color:var(--muted);font-family:'Crimson Pro',serif;margin-bottom:14px}
+.ld-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:16px}
+.ld-ex{padding:12px 14px;background:var(--paper);border:1px solid var(--border);border-radius:3px}
+.ld-ex-t{font-family:'Crimson Pro',serif;font-size:14px;font-weight:500;margin-bottom:4px;color:var(--ink)}
+.ld-ex-b{font-family:'Crimson Pro',serif;font-size:13px;line-height:1.55;color:var(--muted)}
+.loop-nav{display:flex;align-items:center;justify-content:space-between;padding-top:8px}
+.loop-nav button{
+  font-family:'Crimson Pro',serif;font-size:14px;letter-spacing:.06em;
+  border:1px solid var(--border);background:transparent;cursor:pointer;
+  padding:6px 14px;border-radius:2px;color:var(--muted);
+  transition:all .2s;
+}
+.loop-nav button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.loop-dots{display:flex;gap:6px;align-items:center}
+.loop-dot{width:6px;height:6px;border-radius:50%;background:var(--border);cursor:pointer;transition:background .2s}
+.loop-dot.on{background:var(--rust)}
+
+/* KEY CONCEPTS BOX */
+.concept-box{
+  background:var(--cream);
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  padding:24px 28px;
+  margin:40px 0;
+  border-radius:0 3px 3px 0;
+}
+.concept-box h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:500;margin-bottom:12px;
+  color:var(--ink);
+}
+.concept-box ul{list-style:none;padding:0}
+.concept-box li{
+  font-family:'Crimson Pro',serif;font-size:15px;color:var(--muted);
+  padding:5px 0;border-bottom:1px solid var(--border);
+}
+.concept-box li:last-child{border-bottom:none}
+.concept-box li strong{color:var(--ink);font-weight:500}
+
+/* REFERENCES */
+.references{padding:48px 5vw;background:var(--cream);border-top:2px solid var(--border)}
+.references h2{
+  font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;
+  margin-bottom:28px;
+}
+.ref-list{list-style:none;padding:0;max-width:760px}
+.ref-list li{
+  font-family:'Crimson Pro',serif;font-size:15px;line-height:1.65;
+  color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border);
+  display:flex;gap:14px;
+}
+.ref-list li:last-child{border-bottom:none}
+.ref-num{
+  font-weight:600;color:var(--rust);min-width:22px;
+  font-family:'Cormorant Garamond',serif;font-size:18px;
+}
+.ref-text em{font-style:italic}
+
+/* NEWSLETTER SECTION */
+.newsletter-section{
+  background:var(--ink);
+  color:var(--paper);
+  padding:64px 5vw;
+  text-align:center;
+}
+.nl-eyebrow{
+  font-family:'Crimson Pro',serif;font-size:12px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:16px;
+}
+.nl-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,5vw,52px);font-weight:300;
+  line-height:1.1;margin-bottom:16px;
+}
+.nl-heading em{color:var(--gold);font-style:italic}
+.nl-sub{
+  font-family:'Crimson Pro',serif;font-size:18px;font-weight:300;
+  color:rgba(245,240,232,.65);max-width:520px;margin:0 auto 36px;
+  line-height:1.55;
+}
+.nl-form{
+  display:flex;gap:0;max-width:480px;margin:0 auto 16px;
+  border:1px solid rgba(245,240,232,.25);border-radius:3px;overflow:hidden;
+}
+.nl-form input{
+  flex:1;background:rgba(255,255,255,.06);
+  border:none;padding:14px 18px;
+  font-family:'Crimson Pro',serif;font-size:16px;
+  color:var(--paper);outline:none;
+}
+.nl-form input::placeholder{color:rgba(245,240,232,.4)}
+.nl-form input:focus{background:rgba(255,255,255,.1)}
+.nl-form button{
+  background:var(--rust);border:none;cursor:pointer;
+  padding:14px 22px;color:#fff;
+  font-family:'Crimson Pro',serif;font-size:15px;font-weight:500;letter-spacing:.06em;
+  transition:background .2s;white-space:nowrap;
+}
+.nl-form button:hover{background:var(--rust-light)}
+.nl-note{
+  font-family:'Crimson Pro',serif;font-size:13px;
+  color:rgba(245,240,232,.35);
+}
+.nl-success{
+  display:none;
+  font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;
+  color:var(--gold);padding:20px 0;
+}
+
+/* MODAL OVERLAY */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(14,13,11,.7);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:4px;
+  max-width:520px;width:100%;
+  padding:48px 40px 40px;
+  position:relative;
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:none;border:none;cursor:pointer;
+  font-size:22px;color:var(--muted);line-height:1;
+}
+.modal-close:hover{color:var(--ink)}
+.modal-eyebrow{
+  font-family:'Crimson Pro',serif;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--rust);margin-bottom:12px;
+}
+.modal h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:400;margin-bottom:10px;
+  line-height:1.15;
+}
+.modal p{
+  font-family:'Crimson Pro',serif;font-size:16px;
+  color:var(--muted);margin-bottom:24px;line-height:1.5;
+}
+.modal-form{display:flex;flex-direction:column;gap:12px}
+.modal-form input{
+  border:1px solid var(--border);background:var(--paper);
+  padding:12px 16px;border-radius:3px;
+  font-family:'Crimson Pro',serif;font-size:16px;
+  color:var(--ink);outline:none;
+  transition:border-color .2s;
+}
+.modal-form input:focus{border-color:var(--rust)}
+.modal-form button{
+  background:var(--ink);color:var(--paper);
+  border:none;padding:13px 20px;
+  font-family:'Crimson Pro',serif;font-size:16px;letter-spacing:.06em;
+  cursor:pointer;border-radius:3px;
+  transition:background .2s;
+}
+.modal-form button:hover{background:var(--rust)}
+.modal-perks{
+  margin-top:20px;padding-top:18px;border-top:1px solid var(--border);
+  list-style:none;display:flex;flex-direction:column;gap:7px;
+}
+.modal-perks li{
+  font-family:'Crimson Pro',serif;font-size:14px;color:var(--muted);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.modal-perks li::before{content:'—';color:var(--rust);flex-shrink:0}
+.modal-success{
+  display:none;text-align:center;padding:20px 0;
+}
+.modal-success h3{
+  font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;
+  margin-bottom:8px;
+}
+.modal-success p{font-size:15px;color:var(--muted)}
+
+/* FOOTER */
+footer{
+  background:var(--ink);padding:36px 5vw;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.footer-brand{
+  font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;
+  color:var(--paper);letter-spacing:.06em;
+}
+.footer-brand span{color:var(--rust)}
+.footer-note{
+  font-family:'Crimson Pro',serif;font-size:13px;
+  color:rgba(245,240,232,.35);
+}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:640px){
+  .nl-form{flex-direction:column;border:none}
+  .nl-form input{border:1px solid rgba(245,240,232,.25);border-radius:3px}
+  .nl-form button{border-radius:3px}
+  nav .nav-right .nav-link{display:none}
+  .modal{padding:36px 24px 28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#"><span>↻</span> Meridian</a>
+  <div class="nav-right">
+    <a class="nav-link" href="#the-loop">The Loop</a>
+    <a class="nav-link" href="#references">References</a>
+    <button class="nav-subscribe" onclick="openModal()">Subscribe</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">Deep History · East Africa</div>
+  <h1>The Loop:<br/><em>Sixty years of political science</em><br/>in one repeating cycle</h1>
+  <p class="hero-deck">From the Tutsi–Hutu divide to Eritrea–Ethiopia, from Ankole's Bahima and Bairu to the Tigray war — how colonialism, ethnic patronage, rebellion, and atrocity replay across the Great Lakes, again and again.</p>
+  <div class="hero-meta">
+    <span>Meridian Historical Review</span>
+    <div class="hero-meta-sep"></div>
+    <span>2025</span>
+    <div class="hero-meta-sep"></div>
+    <span>Long Read · 18 min</span>
+  </div>
+  <div class="hero-region-tags">
+    <span class="tag">Rwanda</span>
+    <span class="tag">Uganda</span>
+    <span class="tag">Ethiopia</span>
+    <span class="tag">Eritrea</span>
+    <span class="tag">Somalia</span>
+    <span class="tag">Ankole</span>
+    <span class="tag">Tigray</span>
+  </div>
+</header>
+
+<!-- ARTICLE -->
+<main>
+
+<section class="section">
+<div class="prose">
+
+<p class="dropcap reveal">There is a diagram that political scientists draw when they want to explain East Africa, and it is not a straight line. It is a circle. Colonial powers arrive, invent or harden ethnic categories, and depart; the newly independent state is captured by one ethnic group, which uses it as an instrument of ethnic patronage; the excluded groups arm themselves; mass violence follows; a rebel movement takes power and, within a decade, begins doing exactly what it fought against. Then the loop begins again.</p>
+
+<p class="reveal">The last sixty years of East African political history can be read as a single structural argument repeated across Rwanda, Uganda, Ethiopia, Eritrea, and Somalia — with regional variations in timing and scale, but with a remarkable consistency in the underlying logic. This article maps that loop, and asks what political science actually teaches us about why it holds.</p>
+
+<div class="pullquote reveal">
+  "The colonisers did not create ethnic difference. They froze it — converted a gradient into a wall, and attached life outcomes to which side of the wall you stood on."
+  <cite>— After Mahmood Mamdani, <em>When Victims Become Killers</em> (2001)<sup class="ref" onclick="scrollRef(1)">[1]</sup></cite>
+</div>
+
+</div>
+</section>
+
+<!-- LOOP DIAGRAM -->
+<section class="section" id="the-loop">
+<div class="prose">
+  <div class="sec-num">The framework</div>
+  <h2 class="sec-head">Six stages, one cycle</h2>
+  <p class="reveal">The diagram below is interactive. Click any stage to explore the historical examples that populate it — from the grand narratives of Rwanda and Ethiopia to the granular textures of Ankole's Bahima and Bairu division.</p>
+</div>
+
+<div class="loop-container reveal" style="max-width:840px;margin:40px auto">
+  <p class="loop-label">Click any stage to explore examples</p>
+
+  <svg width="100%" viewBox="0 0 680 400" id="lsvg">
+  <defs>
+    <marker id="marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <line x1="375" y1="78" x2="450" y2="118" stroke="#d4c9b0" stroke-width="1.5" marker-end="url(#marr)"/>
+  <line x1="492" y1="178" x2="492" y2="260" stroke="#d4c9b0" stroke-width="1.5" marker-end="url(#marr)"/>
+  <line x1="450" y1="316" x2="375" y2="356" stroke="#d4c9b0" stroke-width="1.5" marker-end="url(#marr)"/>
+  <line x1="305" y1="356" x2="230" y2="316" stroke="#d4c9b0" stroke-width="1.5" marker-end="url(#marr)"/>
+  <line x1="188" y1="260" x2="188" y2="178" stroke="#d4c9b0" stroke-width="1.5" marker-end="url(#marr)"/>
+  <line x1="230" y1="118" x2="305" y2="78" stroke="#d4c9b0" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#marr)"/>
+
+  <text x="340" y="204" text-anchor="middle" font-family="Crimson Pro,serif" font-size="12" fill="#9b3a1e" letter-spacing="2">THE</text>
+  <text x="340" y="222" text-anchor="middle" font-family="Crimson Pro,serif" font-size="12" fill="#9b3a1e" letter-spacing="2">LOOP</text>
+  <text x="340" y="254" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="28" fill="#6b6356">↻</text>
+
+  <!-- Node 0: Colonial rule -->
+  <g class="ln" id="n0" onclick="lg(0)">
+    <rect x="270" y="30" width="140" height="54" rx="3" fill="#f5f0e8" stroke="#9b3a1e" stroke-width="0.5"/>
+    <text x="340" y="52" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,serif" font-size="15" font-weight="500" fill="#0e0d0b">Colonial rule</text>
+    <text x="340" y="70" text-anchor="middle" dominant-baseline="central" font-family="Crimson Pro,serif" font-size="12" fill="#6b6356">ethnic hierarchy built</text>
+  </g>
+  <!-- Node 1: Independence -->
+  <g class="ln" id="n1" onclick="lg(1)">
+    <rect x="422" y="112" width="140" height="54" rx="3" fill="#f5f0e8" stroke="#2a6b5a" stroke-width="0.5"/>
+    <text x="492" y="134" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,serif" font-size="15" font-weight="500" fill="#0e0d0b">Independence</text>
+    <text x="492" y="152" text-anchor="middle" dominant-baseline="central" font-family="Crimson Pro,serif" font-size="12" fill="#6b6356">one group wins state</text>
+  </g>
+  <!-- Node 2: Patronage -->
+  <g class="ln" id="n2" onclick="lg(2)">
+    <rect x="422" y="260" width="140" height="54" rx="3" fill="#f5f0e8" stroke="#b8902a" stroke-width="0.5"/>
+    <text x="492" y="282" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,serif" font-size="15" font-weight="500" fill="#0e0d0b">Patronage</text>
+    <text x="492" y="300" text-anchor="middle" dominant-baseline="central" font-family="Crimson Pro,serif" font-size="12" fill="#6b6356">ethnic capture of state</text>
+  </g>
+  <!-- Node 3: Rebellion -->
+  <g class="ln" id="n3" onclick="lg(3)">
+    <rect x="270" y="344" width="140" height="54" rx="3" fill="#f5f0e8" stroke="#c4532a" stroke-width="0.5"/>
+    <text x="340" y="366" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,serif" font-size="15" font-weight="500" fill="#0e0d0b">Rebellion</text>
+    <text x="340" y="384" text-anchor="middle" dominant-baseline="central" font-family="Crimson Pro,serif" font-size="12" fill="#6b6356">armed uprising begins</text>
+  </g>
+  <!-- Node 4: Atrocity -->
+  <g class="ln" id="n4" onclick="lg(4)">
+    <rect x="118" y="260" width="140" height="54" rx="3" fill="#f5f0e8" stroke="#7a1a1a" stroke-width="0.5"/>
+    <text x="188" y="282" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,serif" font-size="15" font-weight="500" fill="#0e0d0b">Atrocity</text>
+    <text x="188" y="300" text-anchor="middle" dominant-baseline="central" font-family="Crimson Pro,serif" font-size="12" fill="#6b6356">mass violence</text>
+  </g>
+  <!-- Node 5: New strongman -->
+  <g class="ln" id="n5" onclick="lg(5)">
+    <rect x="118" y="112" width="140" height="54" rx="3" fill="#f5f0e8" stroke="#4a2a8a" stroke-width="0.5"/>
+    <text x="188" y="134" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,serif" font-size="15" font-weight="500" fill="#0e0d0b">New strongman</text>
+    <text x="188" y="152" text-anchor="middle" dominant-baseline="central" font-family="Crimson Pro,serif" font-size="12" fill="#6b6356">rebel becomes ruler</text>
+  </g>
+  </svg>
+
+  <div class="loop-detail" id="loop-detail"></div>
+  <div class="loop-nav">
+    <button onclick="lg((lcur-1+6)%6)">← Prev</button>
+    <div class="loop-dots" id="ldots"></div>
+    <button onclick="lg((lcur+1)%6)">Next →</button>
+  </div>
+</div>
+</section>
+
+<!-- BODY -->
+<section class="section">
+<div class="prose">
+
+  <div class="sec-num">I · The colonial substrate</div>
+  <h2 class="sec-head">The invention of fixed ethnicity</h2>
+
+  <p class="reveal">The most consequential act of European colonialism in the Great Lakes region was not the extraction of resources or the drawing of borders — though both were devastating. It was the hardening of ethnic identity from a fluid social category into a fixed legal one.<sup class="ref" onclick="scrollRef(1)">[1]</sup></p>
+
+  <p class="reveal">In pre-colonial Ankole, the distinction between Bahima (cattle-keepers) and Bairu (cultivators) was real but permeable. A Muiru family that accumulated cattle over generations could, across two or three generations, effectively become Bahima. Intermarriage was common. The categories described economic position more than biological descent.<sup class="ref" onclick="scrollRef(2)">[2]</sup> The same fundamental logic governed the Tutsi–Hutu relationship in Rwanda and Burundi: Tutsi meant "wealthy in cattle," Hutu meant "subject" — and the boundary between them moved.</p>
+
+  <p class="reveal">Belgium changed this. Implementing the pseudo-scientific "Hamitic Hypothesis" — the colonial fantasy that East Africa's cattle-keeping aristocracies were a superior "Caucasian" race that had migrated from the Horn — Belgian administrators issued identity cards in the 1930s that assigned every Rwandan to a permanent, hereditary ethnic category.<sup class="ref" onclick="scrollRef(3)">[3]</sup> Skull measurements were used to confirm "Tutsi" status. A gradient became a wall, and life outcomes — secondary school places, civil service posts, military commissions — were attached to which side of the wall you stood on.</p>
+
+  <div class="concept-box reveal">
+    <h4>Key theoretical concepts in this article</h4>
+    <ul>
+      <li><strong>Hamitic Hypothesis</strong> — Colonial pseudo-science that classified Nilotic pastoralists as racially superior</li>
+      <li><strong>Neo-patrimonialism</strong> — States governed as personal networks of patronage, not Weberian bureaucracies<sup class="ref" onclick="scrollRef(4)">[4]</sup></li>
+      <li><strong>Security dilemma</strong> — Each group's defensive arming makes others more fearful, triggering an arms spiral<sup class="ref" onclick="scrollRef(5)">[5]</sup></li>
+      <li><strong>Imagined communities</strong> — Nations are socially constructed through narrative, not primordial blood ties<sup class="ref" onclick="scrollRef(6)">[6]</sup></li>
+      <li><strong>Ethnic outbidding</strong> — Politicians compete for ethnic votes by escalating exclusionary rhetoric</li>
+    </ul>
+  </div>
+
+  <p class="reveal">Britain applied the same template in Uganda. In Ankole, the colonial administration formalized Bahima dominance, recognising the cattle-keeping elite as "natural rulers" and preferring them for local administrative positions. The Bairu were confirmed as agriculturalists — taxable, exploitable, and permanently subordinate. These categories mapped almost perfectly onto the Tutsi–Hutu divide across the Rwandan border, and for good reason: the Hima of southwestern Uganda, the Tutsi of Rwanda and Burundi, and the Hima of Tanzania's Kagera region share genealogical and cultural origins. Colonial cartography cut through what had been a shared pastoral world.</p>
+
+  <div class="sec-num reveal">II · The transfer problem</div>
+  <h2 class="sec-head reveal">Independence and the colonial machine</h2>
+
+  <p class="reveal">When European powers departed, the formal apparatus of the state transferred — but its inner architecture did not. Borders remained exactly as drawn (the OAU's 1963 Cairo resolution enshrining colonial boundaries as sacrosanct was itself a strategic choice by African leaders who understood that any revision would be catastrophic).<sup class="ref" onclick="scrollRef(7)">[7]</sup> The civil service, the army, the quota system, the land registry — all were inherited intact.</p>
+
+  <p class="reveal">In Rwanda, the 1959 Hutu Social Revolution overturned Belgian-backed Tutsi monarchy before independence in 1962. Hundreds of thousands of Tutsi fled to Uganda, Burundi, and Congo — forming the diaspora that would return as the Rwandan Patriotic Front thirty years later.<sup class="ref" onclick="scrollRef(3)">[3]</sup> The colonial machine had not been dismantled; it had been repainted. The logic of ethnic capture — using state institutions to benefit one community at the expense of others — passed intact from the colonisers to their successors.</p>
+
+  <p class="reveal">Eritrea represents a particularly instructive case of the transfer problem. Italy colonised it from 1890, inadvertently constructing a distinct national identity separate from the Ethiopian highland empire. Britain administered it after World War II, then — against Eritrean popular will — federated it to Haile Selassie's Ethiopia in 1952 under UN resolution.<sup class="ref" onclick="scrollRef(8)">[8]</sup> Selassie abolished the federation in 1962, triggering a liberation struggle that would last thirty years. The problem was not ethnic but colonial: an identity had been made, and then the people who held it were given to someone else.</p>
+
+  <div class="pullquote reveal">
+    "The Rwandan genocide was not an explosion of ancient tribal hatreds. It was a modern political project, planned by an educated elite, executed with machetes, and enabled by a state that had spent thirty years teaching its citizens that their neighbours were enemies."
+    <cite>— After Philip Gourevitch, <em>We Wish to Inform You That Tomorrow We Will Be Killed With Our Families</em> (1998)<sup class="ref" onclick="scrollRef(9)">[9]</sup></cite>
+  </div>
+
+  <div class="sec-num reveal">III · The patronage engine</div>
+  <h2 class="sec-head reveal">When the state becomes ethnic property</h2>
+
+  <p class="reveal">The central mechanism that makes the loop self-perpetuating is what Jean-François Médard called neo-patrimonialism:<sup class="ref" onclick="scrollRef(4)">[4]</sup> the post-colonial African state never became a Weberian bureaucracy administering rules impartially. It remained a personal network in which the ruler's obligation is to his clients, and clients are recruited along ethnic lines because ethnic identity is the most reliable loyalty signal available in a low-trust environment.</p>
+
+  <p class="reveal">This is why ethnic exclusion from the state in East Africa is not a political inconvenience but an existential threat. Because the state controls everything — roads, licences, school places, army promotions, land allocation, access to credit — exclusion from it means not just political marginalisation but economic catastrophe. And because the state is captured by one ethnic group, every other group rationally concludes it must either seize the state or be destroyed by whoever does. This is Barry Posen's security dilemma,<sup class="ref" onclick="scrollRef(5)">[5]</sup> applied not to nation-states but to ethnic communities within them.</p>
+
+  <p class="reveal">The evidence is consistent across cases. Hutu Power regimes in Rwanda systematically capped Tutsi access to secondary education through explicit ethnic quotas, purging them from government and army.<sup class="ref" onclick="scrollRef(10)">[10]</sup> The TPLF, representing approximately six percent of Ethiopia's population, dominated the EPRDF coalition's security apparatus, military command, and major state enterprises for twenty-seven years.<sup class="ref" onclick="scrollRef(11)">[11]</sup> Museveni's UPDF officer class is overwhelmingly drawn from Banyankole/Bahima communities of western Uganda; his son Muhoozi Kainerugaba now commands the army.</p>
+
+  <div class="sec-num reveal">IV · The Hima corridor</div>
+  <h2 class="sec-head reveal">A transnational ethnicity cut by colonial borders</h2>
+
+  <p class="reveal">One of the most instructive micro-examples is the Bahima/Bairu divide within the Banyankole of southwestern Uganda — because it exposes the regional architecture of the entire system. The Hima-Tutsi-Bahima corridor is not a metaphor. It is the same ethnic category — cattle-keeping Nilotic-descended pastoralists — expressed across national borders that European cartographers drew through what was once a shared pastoral world.</p>
+
+  <p class="reveal">Several of the fighters who formed Museveni's National Resistance Army in the early 1980s were children of Rwandan Tutsi refugees who had settled in Uganda's Ankole region after fleeing the 1959 revolution. Fred Rwigyema — who commanded the NRA's most effective units and was killed on the first day of the RPF invasion in 1990 — and Paul Kagame, who succeeded him, were both ethnic Tutsi who had grown up in Uganda.<sup class="ref" onclick="scrollRef(3)">[3]</sup> The RPF that liberated Rwanda was in many ways an Ugandan-trained, Hima-corridor force. Colonial cartography had cut through a shared world; the corridor reasserted itself through military networks.</p>
+
+  <div class="sec-num reveal">V · The loop repeats</div>
+  <h2 class="sec-head reveal">The new strongman and the structural trap</h2>
+
+  <p class="reveal">The cruelest irony of the loop is that the rebel movements that end atrocities almost invariably reproduce the logic that caused them. The victorious liberation movement presents itself as a unifier — and may genuinely stabilise the state, often dramatically improving security and economic performance. But the structural incentive of ethnic patronage reasserts itself because the movement's armed cadres, who risked their lives for the cause, expect to be rewarded. And the safest way to reward them is to give them jobs in the army, the intelligence services, and the ministries.</p>
+
+  <p class="reveal">Paul Kagame has built one of East Africa's most technically capable developmental states — clean, safe, and growing at seven percent annually.<sup class="ref" onclick="scrollRef(12)">[12]</sup> But Tutsi dominate the security forces; Hutu political opposition is systematically suppressed; Kagame governs into his thirtieth year; and Rwanda Defence Force units operate in eastern Congo, where their presence is linked to the M23 rebellion and the displacement of millions of Congolese civilians.<sup class="ref" onclick="scrollRef(13)">[13]</sup></p>
+
+  <p class="reveal">Abiy Ahmed won the Nobel Peace Prize in 2019 for ending the Eritrea–Ethiopia border war. By November 2020, he was prosecuting the deadliest African war of the twenty-first century against the TPLF in Tigray, in alliance with the Eritrean army — the same army he had made peace with twelve months earlier.<sup class="ref" onclick="scrollRef(11)">[11]</sup> The estimated death toll ranges from 300,000 to 500,000; two million people were displaced. Oromo now replace Tigrayan dominance in the federal apparatus. The ethnic arithmetic has shifted; the structure has not.</p>
+
+  <div class="pullquote reveal">
+    "The loop will not be broken by another strong ruler, however visionary. It requires a genuine institutional settlement that makes ethnic capture of the state unprofitable — which requires constitutional design, economic alternatives, and a period of stability that most of these states currently lack."
+  </div>
+
+  <p class="reveal">Somalia provides the terminal case: a state that completed the loop so many times that the state itself ceased to exist. After Siad Barre's collapse in 1991, authority fragmented along Hawiye, Darod, Dir, and Rahanweyn clan lines. The United States intervened in 1993 and withdrew in humiliation. The Islamic Courts Union provided a brief period of order in 2006 before being destroyed by an Ethiopian–American intervention. Al-Shabaab now controls territory that no Mogadishu government has the capacity to enter.<sup class="ref" onclick="scrollRef(14)">[14]</sup></p>
+
+  <div class="sec-num reveal">VI · What political science teaches</div>
+  <h2 class="sec-head reveal">Three mechanisms and their remedies</h2>
+
+  <p class="reveal">The comparative literature converges on three mechanisms that drive the loop, each with a corresponding structural remedy — though none of the remedies is easy to implement.</p>
+
+  <p class="reveal">The first is the <em>security dilemma</em>. Once the state has been captured by one ethnic group and turned against others, every community must arm or die. The remedy is power-sharing constitutionalism: systems like Lebanon's confessional arrangement or Belgium's consociationalism, which guarantee ethnic groups a fixed share of state positions regardless of electoral outcomes. Rwanda's post-genocide constitution formally bans ethnicity-based politics — a solution that critics argue simply makes Tutsi dominance unnameable rather than remedying it.<sup class="ref" onclick="scrollRef(10)">[10]</sup></p>
+
+  <p class="reveal">The second is <em>colonial identity construction</em>. The solution is not to pretend ethnic categories do not exist — they are real to the people who hold them — but to decouple them from state access. This requires economic alternatives outside the state: a private sector large enough that losing the next election does not mean losing your livelihood. It requires this to be true not just in the capital but in the rural communities where most of the population lives.</p>
+
+  <p class="reveal">The third is <em>neo-patrimonialism</em> itself. The structural cure is what Bratton and van de Walle<sup class="ref" onclick="scrollRef(15)">[15]</sup> called "genuine institutionalisation" — rules that constrain leaders, independent courts, civil services recruited on merit, and term limits enforced by something other than the goodwill of incumbents. Rwanda has merit-based technocracy; it lacks the constraints. Uganda has elections; Museveni has won all of them. The combination of both — meritocratic institutions AND genuine political competition — remains rare in the region.</p>
+
+  <p class="reveal">The most uncomfortable conclusion of sixty years of East African political science is that the loop has no internal exit. It requires external conditions — sustained international pressure, constitutional design informed by comparative experience, and long enough periods of stability for ethnic identity to lose its existential stakes. None of these is currently in reliable supply. The loop continues.</p>
+
+</div>
+</section>
+
+<!-- REFERENCES -->
+<section class="references" id="references">
+<div style="max-width:840px;margin:0 auto">
+  <h2>References &amp; Further Reading</h2>
+  <ol class="ref-list">
+    <li id="r1"><span class="ref-num">1</span><span class="ref-text">Mamdani, M. (2001). <em>When Victims Become Killers: Colonialism, Nativism, and the Genocide in Rwanda.</em> Princeton University Press. — The foundational text on how colonialism converted class into race in the Great Lakes region.</span></li>
+    <li id="r2"><span class="ref-num">2</span><span class="ref-text">Karugire, S.R. (1980). <em>A Political History of Uganda.</em> Heinemann. — Essential on the pre-colonial Ankole kingdom and the Bahima/Bairu social structure before British intervention.</span></li>
+    <li id="r3"><span class="ref-num">3</span><span class="ref-text">Prunier, G. (1995). <em>The Rwanda Crisis: History of a Genocide.</em> Columbia University Press. — Detailed account of the RPF's formation in Uganda, the Hima corridor, and the 1994 genocide.</span></li>
+    <li id="r4"><span class="ref-num">4</span><span class="ref-text">Médard, J.-F. (1982). "The Underdeveloped State in Tropical Africa: Political Clientelism or Neo-patrimonialism?" in <em>Private Patronage and Public Power,</em> ed. C. Clapham. Frances Pinter. — The defining essay on neo-patrimonialism in African governance.</span></li>
+    <li id="r5"><span class="ref-num">5</span><span class="ref-text">Posen, B.R. (1993). "The Security Dilemma and Ethnic Conflict." <em>Survival,</em> 35(1), 27–47. — Applies the realist security dilemma framework to intrastate ethnic conflict; remains the clearest theoretical account of why armed groups cannot easily disarm.</span></li>
+    <li id="r6"><span class="ref-num">6</span><span class="ref-text">Anderson, B. (1983). <em>Imagined Communities: Reflections on the Origin and Spread of Nationalism.</em> Verso. — On how nations and ethnic identities are constructed through narrative, print media, and administrative practice.</span></li>
+    <li id="r7"><span class="ref-num">7</span><span class="ref-text">Herbst, J. (2000). <em>States and Power in Africa: Comparative Lessons in Authority and Control.</em> Princeton University Press. — Analysis of why African leaders chose to enshrine colonial borders and the long-run consequences for state legitimacy.</span></li>
+    <li id="r8"><span class="ref-num">8</span><span class="ref-text">Wrong, M. (2005). <em>I Didn't Do It for You: How the World Betrayed a Small African Nation.</em> Harper Collins. — History of Eritrea's colonisation, liberation struggle, and Isaias Afwerki's descent into authoritarianism.</span></li>
+    <li id="r9"><span class="ref-num">9</span><span class="ref-text">Gourevitch, P. (1998). <em>We Wish to Inform You That Tomorrow We Will Be Killed With Our Families.</em> Farrar, Straus and Giroux. — The essential narrative account of the genocide and its political planning.</span></li>
+    <li id="r10"><span class="ref-num">10</span><span class="ref-text">Reyntjens, F. (2013). <em>Political Governance in Post-genocide Rwanda.</em> Cambridge University Press. — Critical account of how Rwanda's post-genocide constitutional settlement has functioned in practice under Kagame.</span></li>
+    <li id="r11"><span class="ref-num">11</span><span class="ref-text">De Waal, A. (2023). "The Tigray War and the Collapse of the Ethiopian State." <em>African Affairs,</em> 122(488). — Analysis of the structural causes of the Tigray conflict and TPLF–EPRDF ethnic patronage dynamics.</span></li>
+    <li id="r12"><span class="ref-num">12</span><span class="ref-text">Booth, D. &amp; Golooba-Mutebi, F. (2012). "Developmental Patrimonialism? The Case of Rwanda." <em>African Affairs,</em> 111(444), 379–403. — Examines how Rwanda achieved developmental outcomes within a patrimonial political structure.</span></li>
+    <li id="r13"><span class="ref-num">13</span><span class="ref-text">UN Group of Experts on the DRC (2022). <em>Final Report, S/2022/479.</em> United Nations Security Council. — Documents Rwanda's material support to the M23 rebel movement in eastern Congo.</span></li>
+    <li id="r14"><span class="ref-num">14</span><span class="ref-text">Menkhaus, K. (2007). "Governance without Government in Somalia." <em>International Security,</em> 31(3), 74–106. — On state collapse and the emergence of alternative governance structures after 1991.</span></li>
+    <li id="r15"><span class="ref-num">15</span><span class="ref-text">Bratton, M. &amp; van de Walle, N. (1997). <em>Democratic Experiments in Africa: Regime Transitions in Comparative Perspective.</em> Cambridge University Press. — The key comparative work on African democratisation, institutionalisation, and neo-patrimonial constraints.</span></li>
+  </ol>
+</div>
+</section>
+
+<!-- NEWSLETTER SECTION -->
+<section class="newsletter-section" id="newsletter">
+  <p class="nl-eyebrow">Weekly Analysis</p>
+  <h2 class="nl-heading">History doesn't repeat.<br/><em>But it rhymes, every week.</em></h2>
+  <p class="nl-sub">The Meridian Letter delivers one deep-read essay every Sunday morning — post-colonial history, political science, and the long view on Africa's present crises.</p>
+  <form class="nl-form" onsubmit="nlSubmit(event,'main')">
+    <input type="email" id="nl-email-main" placeholder="your@email.com" required/>
+    <button type="submit">Subscribe →</button>
+  </form>
+  <div class="nl-success" id="nl-success-main">
+    ✦ You're on the list. First letter arrives Sunday.
+  </div>
+  <p class="nl-note">No spam. Unsubscribe any time. Sent every Sunday.</p>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><span>↻</span> Meridian</div>
+  <p class="footer-note">© 2025 Meridian Historical Review. All rights reserved.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <p class="modal-eyebrow">The Meridian Letter</p>
+    <h2>One deep essay,<br/>every Sunday.</h2>
+    <p>Post-colonial history and political science for people who want the long view. No noise, no hot takes — just rigorous weekly analysis.</p>
+    <div id="modal-form-wrap">
+      <form class="modal-form" onsubmit="nlSubmit(event,'modal')">
+        <input type="text" placeholder="First name" required/>
+        <input type="email" id="nl-email-modal" placeholder="Email address" required/>
+        <button type="submit">Join the letter →</button>
+      </form>
+      <ul class="modal-perks">
+        <li>One essay per week, 10–18 minutes</li>
+        <li>Africa, post-colonial history, political science</li>
+        <li>Cited, sourced, and argued — never aggregated</li>
+        <li>No advertising. Ever.</li>
+      </ul>
+    </div>
+    <div class="modal-success" id="modal-success">
+      <h3>Welcome to Meridian.</h3>
+      <p>Your first letter arrives this Sunday morning.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Loop data
+const LD=[
+{title:"Colonial rule",stage:"Stage 1 of 6",concept:"Constructivism",desc:"European powers invented or hardened ethnic categories to administer their colonies. Fluid class distinctions became fixed racial identities, backed by ID cards, separate schools, and unequal rights. Each colonial power elevated a minority partner group to police the majority on its behalf.",ex:[
+{t:"Rwanda / Burundi",b:"Belgium issued Tutsi, Hutu, and Twa identity cards in the 1930s, converting a cattle-farming class division into a fixed racial hierarchy — complete with skull measurements to confirm 'Hamitic superiority.'"},
+{t:"Ankole, Uganda",b:"The British elevated cattle-keeping Bahima over farming Bairu, a microcosm of the Tutsi–Hutu divide across the border. The Banyankole still carry this stratification internally."},
+{t:"Eritrea / Ethiopia",b:"Italy colonised Eritrea from 1890, building a separate national identity. Britain handed it to Haile Selassie in 1952 against Eritrean popular will, setting up thirty years of war."},
+{t:"Somalia",b:"Britain, Italy, France, and Ethiopia divided Somali people across five territories, creating irredentist 'Greater Somalia' nationalism that fueled every conflict after independence in 1960."}
+]},
+{title:"Independence",stage:"Stage 2 of 6",concept:"Post-colonial transfer",desc:"As European powers departed, authority transferred to newly independent governments — but the colonial state apparatus remained: its borders, its administrative logic, and its ethnic architecture baked into the civil service and army.",ex:[
+{t:"Rwanda 1962",b:"The 1959 Hutu Social Revolution overturned Belgian-backed Tutsi monarchy. Thousands of Tutsi fled to Uganda — forming the diaspora that returned as the RPF thirty years later."},
+{t:"Ethiopia 1974",b:"Haile Selassie's Amhara-dominated empire was toppled by the Derg military junta. Ethnic logic was replaced, not dissolved."},
+{t:"Uganda 1962",b:"British-brokered independence created a fragile coalition: Baganda royalists, Obote's northern UPC, and an army drawn from Acholi and Langi. Ethnic fault lines were written into the constitutional settlement."},
+{t:"Somalia 1960",b:"British and Italian Somaliland unified — but without Somali populations in Ethiopia, Kenya, or Djibouti. The new state was born irredentist."}
+]},
+{title:"Patronage",stage:"Stage 3 of 6",concept:"Neo-patrimonialism",desc:"New rulers distributed state jobs, army commissions, land titles, and education quotas along ethnic lines. Exclusion from the state means ethnic vulnerability, because the state controls survival.",ex:[
+{t:"Rwanda 1962–1994",b:"Hutu Power regimes systematically purged Tutsi from government, army, and universities. Regional quotas explicitly capped Tutsi access to secondary education."},
+{t:"Uganda: Obote & Museveni",b:"Obote favoured his Langi/Acholi northern base. Museveni's UPDF officer corps is overwhelmingly Banyankole/Bahima from western Uganda."},
+{t:"Ethiopia: TPLF 1991–2018",b:"The TPLF, representing roughly 6% of Ethiopia's population, dominated the EPRDF coalition, military command, intelligence services, and major state enterprises for 27 years."},
+{t:"Eritrea under Isaias",b:"Tigrinya-speaking highland Christians dominate the political and military elite. No election has been held since independence in 1993."}
+]},
+{title:"Rebellion",stage:"Stage 4 of 6",concept:"Security dilemma",desc:"Excluded groups — especially those with a diaspora, cross-border kin, or access to weapons — eventually take up arms. Each side's war preparations make the other more fearful, which justifies more preparations.",ex:[
+{t:"Rwandan Patriotic Front",b:"Tutsi exiles in Uganda formed the RPF and invaded Rwanda from Uganda in 1990. Paul Kagame, trained at Fort Leavenworth, took command after Fred Rwigyema died."},
+{t:"EPLF: Eritrean liberation",b:"Thirty years of armed struggle (1961–1991) against Ethiopian occupation — one of Africa's longest liberation wars."},
+{t:"Museveni's NRA 1981–86",b:"After Obote rigged the 1980 elections, Museveni launched a bush war drawing heavily on Banyankole/Bahima recruits. He took Kampala in January 1986."},
+{t:"TPLF vs. Abiy 2020",b:"Displaced from federal power in 2018, the TPLF launched a preemptive strike on the Northern Command in November 2020, triggering the deadliest African war of the 21st century."}
+]},
+{title:"Atrocity",stage:"Stage 5 of 6",concept:"Ethnic outbidding",desc:"Conflict escalates to mass violence — enabled by years of dehumanising propaganda, state collapse, and foreign powers arming proxies. Cold War and regional interventions consistently prolonged conflicts by choosing sides rather than protecting civilians.",ex:[
+{t:"Rwanda Genocide 1994",b:"In 100 days, 500,000–800,000 Tutsi and moderate Hutu were killed — the fastest genocide in recorded history. France had armed the regime; the US blocked UN intervention."},
+{t:"Ethiopia: Red Terror & famine",b:"Mengistu's 1977–78 Red Terror killed hundreds of thousands. Soviet military aid sustained the Derg. The 1984–85 famine, partially weaponised as counter-insurgency, killed over a million."},
+{t:"Somalia 1991–present",b:"Siad Barre's fall fragmented the state along clan lines. Al-Shabaab now controls territory no government can enter."},
+{t:"Tigray war 2020–2022",b:"Federal forces combined with Eritrean troops against the TPLF. Estimated 300,000–500,000 dead; two million displaced."}
+]},
+{title:"New strongman",stage:"Stage 6 → loops to Stage 3",concept:"Authoritarian reproduction",desc:"The victorious rebel movement reproduces the logic it fought against. The new ruler presents himself as a unifier — and may genuinely stabilise the state — but ethnic patronage reasserts itself as military cadres expect reward.",ex:[
+{t:"Paul Kagame, Rwanda",b:"Built East Africa's most capable developmental state. But Tutsi dominate security forces; Hutu political opposition is crushed; and RDF forces operate in eastern DRC."},
+{t:"Museveni, Uganda",b:"Now in his 39th year in power. The UPDF officer class is overwhelmingly Banyankole/Bahima. His son Muhoozi Kainerugaba commands the army."},
+{t:"Isaias Afwerki, Eritrea",b:"Led one of Africa's great liberation struggles. Became the continent's most entrenched dictator. Over 500,000 Eritreans have fled since 1993."},
+{t:"Abiy Ahmed, Ethiopia",b:"Won the Nobel Peace Prize in 2019. By 2020 was prosecuting the deadliest African war of the century. Oromo now replace Tigrayan dominance — the structure remains intact."}
+]}
+];
+
+let lcur=0;
+function lr(){
+  const s=LD[lcur];
+  document.getElementById('loop-detail').innerHTML=
+    '<div class="ld-stage">'+s.stage+'</div>'+
+    '<div class="ld-title">'+s.title+'</div>'+
+    '<span class="ld-concept">'+s.concept+'</span>'+
+    '<p class="ld-desc">'+s.desc+'</p>'+
+    '<div class="ld-examples">'+s.ex.map(e=>'<div class="ld-ex"><div class="ld-ex-t">'+e.t+'</div><div class="ld-ex-b">'+e.b+'</div></div>').join('')+'</div>';
+  document.querySelectorAll('.ln').forEach(function(n,i){n.classList.toggle('active-node',i===lcur)});
+  const dd=document.getElementById('ldots');dd.innerHTML='';
+  LD.forEach(function(_,i){const d=document.createElement('div');d.className='loop-dot'+(i===lcur?' on':'');d.onclick=function(){lg(i)};dd.appendChild(d)});
+}
+function lg(n){lcur=n;lr()}
+lr();
+
+// Modal
+function openModal(){document.getElementById('modal-overlay').classList.add('open')}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+// Newsletter submit
+function nlSubmit(e,id){
+  e.preventDefault();
+  if(id==='main'){
+    document.querySelector('.nl-form').style.display='none';
+    document.getElementById('nl-success-main').style.display='block';
+  } else {
+    document.getElementById('modal-form-wrap').style.display='none';
+    document.getElementById('modal-success').style.display='block';
+  }
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target)}})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+
+// Footnote scroll
+function scrollRef(n){
+  const el=document.getElementById('r'+n);
+  if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.background='#f5e8c0';setTimeout(function(){el.style.background=''},2000)}
+}
+</script>
+</body>
+</html>
