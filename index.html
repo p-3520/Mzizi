@@ -406,6 +406,7 @@ footer{
   <div class="nav-right">
     <a class="nav-link" href="#the-loop">The Loop</a>
     <a class="nav-link" href="#references">References</a>
+    <button class="nav-link" id="nav-login-btn" onclick="openAuthModal()" style="background:none;border:none;cursor:pointer;font-size:15px;font-family:'Crimson Pro',serif;">Login</button>
     <button class="nav-subscribe" onclick="openModal()">Subscribe</button>
   </div>
 </nav>
@@ -688,7 +689,74 @@ footer{
   </div>
 </div>
 
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="auth-modal-overlay" onclick="if(event.target===this)closeAuthModal()">
+  <div class="modal" style="max-width: 400px;">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <p class="modal-eyebrow">Members</p>
+    <h2>Welcome</h2>
+    <form class="modal-form" id="auth-form">
+      <input type="email" id="auth-email" placeholder="Email address" required/>
+      <input type="password" id="auth-password" placeholder="Password" required/>
+      <div style="display: flex; gap: 10px; margin-top: 10px;">
+        <button type="button" onclick="handleAuth(event, 'signup')" style="background: var(--white); color: var(--ink); border: 1px solid var(--border);">Sign Up</button>
+        <button type="submit" onclick="handleAuth(event, 'login')" style="flex: 1;">Log In</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const supabaseUrl = 'YOUR_SUPABASE_URL';
+const supabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY';
+const supabase = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+
+// Watch for auth state changes
+supabase.auth.onAuthStateChange((event, session) => {
+  const loginBtn = document.getElementById('nav-login-btn');
+  if (session) {
+    loginBtn.textContent = 'Sign Out';
+    loginBtn.onclick = async () => { await supabase.auth.signOut(); };
+  } else {
+    loginBtn.textContent = 'Login';
+    loginBtn.onclick = openAuthModal;
+  }
+});
+
+function openAuthModal(){document.getElementById('auth-modal-overlay').classList.add('open')}
+function closeAuthModal(){document.getElementById('auth-modal-overlay').classList.remove('open')}
+
+window.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeAuthModal();
+});
+
+async function handleAuth(e, type) {
+  e.preventDefault();
+  const email = document.getElementById('auth-email').value;
+  const password = document.getElementById('auth-password').value;
+  if (!email || !password) return;
+  
+  try {
+    let error;
+    if (type === 'signup') {
+      const { error: err } = await supabase.auth.signUp({ email, password });
+      error = err;
+    } else {
+      const { error: err } = await supabase.auth.signInWithPassword({ email, password });
+      error = err;
+    }
+    
+    if (error) {
+      alert(error.message);
+      return;
+    }
+    
+    closeAuthModal();
+  } catch(err) {
+    console.error(err);
+  }
+}
 // Loop data
 const LD=[
 {title:"Colonial rule",stage:"Stage 1 of 6",concept:"Constructivism",desc:"European powers invented or hardened ethnic categories to administer their colonies. Fluid class distinctions became fixed racial identities, backed by ID cards, separate schools, and unequal rights. Each colonial power elevated a minority partner group to police the majority on its behalf.",ex:[
@@ -751,8 +819,18 @@ function closeModal(){document.getElementById('modal-overlay').classList.remove(
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 
 // Newsletter submit
-function nlSubmit(e,id){
+async function nlSubmit(e,id){
   e.preventDefault();
+  const email = id === 'main' ? document.getElementById('nl-email-main').value : document.getElementById('nl-email-modal').value;
+  
+  try {
+    if (supabaseUrl !== 'YOUR_SUPABASE_URL') {
+      await supabase.from('subscribers').insert([{ email }]);
+    }
+  } catch(err) {
+    console.error('Error saving to Supabase:', err);
+  }
+
   if(id==='main'){
     document.querySelector('.nl-form').style.display='none';
     document.getElementById('nl-success-main').style.display='block';
